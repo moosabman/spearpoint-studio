@@ -261,6 +261,43 @@ a:hover{color:var(--accent)}
 .player-out{align-self:center;display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:14px;color:#ccc;text-decoration:none}
 .player-out[hidden]{display:none}
 html.player-lock,html.player-lock body{overflow:hidden}
+
+/* Sample reel */
+.reel{min-width:0}
+.reel-track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
+.reel-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always}
+.reel-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:12px}
+.reel-info{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.reel-info b{font-weight:600;font-size:16px}
+.reel-info span{font-size:14px;color:var(--muted)}
+.lang[hidden]{display:none}
+.reel-nav{display:flex;align-items:center;gap:4px}
+.reel-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.reel-btn:hover{background:var(--ink);color:var(--bg)}
+.reel-count{min-width:3.6em;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.reel-dots{display:none}
+.reel-hint{margin-top:8px}
+@media (max-width:760px){
+  .reel-track{margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad);gap:10px}
+  .slide{flex-basis:88%}
+  .reel-nav{display:none}
+  .reel-dots{display:flex;gap:6px;margin-top:12px}
+  .reel-dots span{width:22px;height:3px;background:var(--soft)}
+  .reel-dots span.on{background:var(--ink)}
+}
+/* Selected work index */
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.idx li{display:grid;grid-template-columns:44px 200px minmax(0,1fr) auto;gap:16px 28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule)}
+.idx .n{font-size:13px;color:var(--muted);align-self:start;padding-top:4px}
+.idx .th{display:block;aspect-ratio:16/10;overflow:hidden;background:#1d1b19}
+.idx .th img{width:100%;height:100%;object-fit:cover;display:block}
+.idx .th .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;height:100%;background:var(--bg)}
+.idx h3{margin:0 0 4px;font-size:18px;font-weight:600}
+.idx h3 span{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.idx p{margin:0;font-size:15px;color:var(--muted);max-width:40em}
+.idx .go{white-space:nowrap}
+@media (max-width:760px){.idx li{grid-template-columns:120px minmax(0,1fr);gap:10px 16px}.idx .n{display:none}.idx .go{grid-column:2}}
 </style>
 </head>
 <body>
@@ -284,22 +321,35 @@ html.player-lock,html.player-lock body{overflow:hidden}
     <p class="kicker">Training · Recruiting · Marketing · Web</p>
     <p class="mast" aria-hidden="true"><span>Spearpoint</span> <span>Studio</span></p>
     <div class="strip">
-      <img class="s1" src="assets/stills/blackline-ppe.jpg" alt="" loading="lazy">
-      <img class="s2" src="assets/stills/blackline-lock.jpg" alt="" loading="lazy">
-      <div class="hero-video">
-        <div class="frame" id="hv-frame">
-          <video id="hero-video" muted loop playsinline preload="none" poster="assets/video/blackline-poster.jpg" aria-label="Sample: new-hire safety orientation"></video>
-          <button type="button" class="play" id="hv-play"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg><span>Play sample · <span id="hv-dur">2:54</span></span></button>
+      <img class="s1" src="assets/video/frog-poster.jpg" alt="" loading="lazy">
+      <img class="s2" src="assets/video/interview-demo-poster.jpg" alt="" loading="lazy">
+      <div class="hero-video reel" id="reel" aria-roledescription="carousel" aria-label="Sample videos">
+        <div class="reel-track" id="reel-track" tabindex="-1">
+          <figure class="slide" data-title="Jobsite safety orientation" data-kind="Training" data-dur="2:54" data-src="assets/video/blackline-en.mp4" data-loop="assets/video/blackline-loop.mp4" data-src-es="assets/video/blackline-es.mp4" data-dur-es="3:28" aria-roledescription="slide" aria-label="1 of 4">
+            <div class="frame"><video muted loop playsinline preload="none" poster="assets/video/blackline-poster.jpg" aria-label="Sample: new-hire safety orientation for a sample electrical company"></video><button type="button" class="play"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg><span>Watch · <span class="d">2:54</span></span></button></div>
+          </figure>
+          <figure class="slide" data-title="The frog life cycle" data-kind="3D explainer" data-dur="1:09" data-src="assets/video/frog-explainer.mp4" data-loop="assets/video/frog-loop.mp4" aria-roledescription="slide" aria-label="2 of 4">
+            <div class="frame"><video muted loop playsinline preload="none" poster="assets/video/frog-poster.jpg" aria-label="Sample: a 3D animated explainer of the frog life cycle"></video><button type="button" class="play"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg><span>Watch · <span class="d">1:09</span></span></button></div>
+          </figure>
+          <figure class="slide" data-title="Video interview screening" data-kind="Recruiting" data-dur="0:32" data-src="assets/video/interview-demo.mp4" data-loop="assets/video/interview-demo.mp4" aria-roledescription="slide" aria-label="3 of 4">
+            <div class="frame"><video muted loop playsinline preload="none" poster="assets/video/interview-demo-poster.jpg" aria-label="Sample: a branded video interview tool"></video><button type="button" class="play"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg><span>Watch · <span class="d">0:32</span></span></button></div>
+          </figure>
+          <figure class="slide" data-title="Your next hire is already waiting" data-kind="Animated promo" data-dur="0:26" data-src="assets/video/hiring-promo.mp4" data-loop="assets/video/hiring-promo-loop.mp4" aria-roledescription="slide" aria-label="4 of 4">
+            <div class="frame"><video muted loop playsinline preload="none" poster="assets/video/hiring-promo-poster.jpg" aria-label="Sample: an illustrated promo for a hiring product"></video><button type="button" class="play"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg><span>Watch · <span class="d">0:26</span></span></button></div>
+          </figure>
         </div>
-        <div class="sample-bar">
-          <div class="lang" role="group" aria-label="Language">
+        <div class="reel-bar">
+          <div class="reel-info" aria-live="polite"><b id="reel-title">Jobsite safety orientation</b><span id="reel-kind">Training · 2:54</span></div>
+          <div class="lang" id="reel-lang" role="group" aria-label="Language">
             <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
             <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">Español</button>
           </div>
-          <span class="reel-hint" id="reel-hint" hidden><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M6 1 1 6l5 5M16 1l5 5-5 5M1 6h20" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Drag the film to spin it</span>
+          <div class="reel-nav"><button type="button" class="reel-btn" id="reel-prev" aria-label="Previous video"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><span class="reel-count" id="reel-count">1 / 4</span><button type="button" class="reel-btn" id="reel-next" aria-label="Next video"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
         </div>
+        <div class="reel-dots" id="reel-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <span class="reel-hint" id="reel-hint" hidden><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M6 1 1 6l5 5M16 1l5 5-5 5M1 6h20" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Click a frame on the film to switch videos, or drag it to spin</span>
       </div>
-      <img class="s4" src="assets/stills/blackline-ladder.jpg" alt="" loading="lazy">
+      <img class="s4" src="assets/video/hiring-promo-poster.jpg" alt="" loading="lazy">
       <img class="s5" src="assets/stills/blackline-watch.jpg" alt="" loading="lazy">
     </div>
   </section>
@@ -326,36 +376,13 @@ html.player-lock,html.player-lock body{overflow:hidden}
       <h2 class="disp h2"><span class="tag">[01]</span>Selected work</h2>
       <p class="small muted">Client work stays private by default, so here are some examples with sample companies, plus our own series.</p>
     </div>
-    <div class="work">
-      <figure>
-        <a class="shot" href="assets/video/blackline-en.mp4" data-film="assets/video/blackline-en.mp4" data-ratio="wide" data-poster="assets/video/blackline-poster.jpg">
-          <img src="assets/stills/blackline-ppe.jpg" alt="Sample safety video: PPE checklist" loading="lazy">
-          <span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Watch · 2:54</span>
-        </a>
-        <figcaption><b>Jobsite safety orientation<span>Training</span></b><p>A new-hire orientation built from one SOP: PPE, stop-work authority, heat and lockout rules.</p></figcaption>
-      </figure>
-      <figure id="recruiting-sample">
-        <div class="shot frame" id="demo-frame">
-          <video id="demo-video" muted loop playsinline preload="none" poster="assets/video/interview-demo-poster.jpg" aria-label="Sample: a branded video interview where candidates answer a hiring manager's recorded questions"></video>
-          <button type="button" class="play" id="demo-play"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Watch with sound · 0:32</button>
-        </div>
-        <figcaption><b>Video interview screening<span>Recruiting</span></b><p>Your hiring manager asks the questions on video. Candidates answer on their own time, and you review when it suits you.</p></figcaption>
-      </figure>
-      <figure>
-        <a class="shot" href="assets/video/blackline-es.mp4" data-film="assets/video/blackline-es.mp4" data-ratio="wide" data-poster="assets/video/blackline-poster.jpg">
-          <img src="assets/stills/blackline-water.jpg" alt="Sample safety video: heat safety, one cup of water every 15 minutes" loading="lazy">
-          <span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Ver en español · 3:28</span>
-        </a>
-        <figcaption><b>The same video, in Spanish<span>Training · EN / ES</span></b><p>Every training video can come in Spanish for $400, so the whole crew gets the same message.</p></figcaption>
-      </figure>
-      <figure>
-        <a class="shot" href="https://www.instagram.com/reel/DdnM3osz2s-/" target="_blank" rel="noopener">
-          <span class="pair"><img src="assets/stills/woof-before.jpg" alt="Woof: the presenter about to pull the cover off" loading="lazy"><img src="assets/stills/woof-after.jpg" alt="Woof: a golden retriever revealed under the cover" loading="lazy"></span>
-          <span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Watch Woof</span>
-        </a>
-        <figcaption><b>Woof, from Cave Base<span>Our series</span></b><p>Our own comedy series, where we test what makes people stop scrolling. <span data-post="DdnM3osz2s-">459K views · 32K shares</span>.</p></figcaption>
-      </figure>
-    </div>
+    <ol class="idx">
+      <li><span class="n">01</span><a class="th" href="#top" data-reel="0" aria-label="Watch Jobsite safety orientation"><img src="assets/stills/blackline-ppe.jpg" alt="" loading="lazy"></a><div><h3>Jobsite safety orientation<span>Training · EN / ES</span></h3><p>A new-hire orientation built from one SOP: PPE, stop-work authority, heat and lockout rules. It comes in Spanish too, for $400, so the whole crew gets the same message.</p></div><a class="link go" href="#top" data-reel="0">Watch ↑</a></li>
+      <li><span class="n">02</span><a class="th" href="#top" data-reel="1" aria-label="Watch The frog life cycle"><img src="assets/video/frog-poster.jpg" alt="" loading="lazy"></a><div><h3>The frog life cycle<span>3D explainer</span></h3><p>A step-by-step process told in 3D with clean callouts. Swap the frog for your product, equipment or workflow.</p></div><a class="link go" href="#top" data-reel="1">Watch ↑</a></li>
+      <li><span class="n">03</span><a class="th" href="#top" data-reel="2" aria-label="Watch Video interview screening"><img src="assets/video/interview-demo-poster.jpg" alt="" loading="lazy"></a><div><h3>Video interview screening<span>Recruiting</span></h3><p>Your hiring manager asks the questions on video. Candidates answer on their own time, and you review when it suits you.</p></div><a class="link go" href="#top" data-reel="2">Watch ↑</a></li>
+      <li><span class="n">04</span><a class="th" href="#top" data-reel="3" aria-label="Watch Your next hire is already waiting"><img src="assets/video/hiring-promo-poster.jpg" alt="" loading="lazy"></a><div><h3>Your next hire is already waiting<span>Animated promo</span></h3><p>A 26-second illustrated launch spot for a hiring product, made for social and the web.</p></div><a class="link go" href="#top" data-reel="3">Watch ↑</a></li>
+      <li><span class="n">05</span><a class="th" href="https://www.instagram.com/reel/DdnM3osz2s-/" target="_blank" rel="noopener" aria-label="Watch Woof"><span class="pair"><img src="assets/stills/woof-before.jpg" alt="" loading="lazy"><img src="assets/stills/woof-after.jpg" alt="" loading="lazy"></span></a><div><h3>Woof, from Cave Base<span>Our series</span></h3><p>Our own comedy series, where we test what makes people stop scrolling. <span data-post="DdnM3osz2s-">459K views · 32K shares</span>.</p></div><a class="link go" href="https://www.instagram.com/reel/DdnM3osz2s-/" target="_blank" rel="noopener">Watch Woof ↗</a></li>
+    </ol>
   </section>
 
   <!-- [02] PRICING -->
@@ -849,35 +876,117 @@ html.player-lock,html.player-lock body{overflow:hidden}
 })();
 </script>
 <script>
-// Hero video: silent sample loop until someone presses play, then the full video with sound.
-// English/Español switch picks the version; switching mid-play keeps playing in the other language.
+// Sample reel: one video per slide. Swipe (phones), arrows, or the 3D film frames (desktop) switch videos.
+// The active slide plays a silent loop; "Watch" restarts it with sound and controls. Others pause.
 (function(){
-  var v = document.getElementById('hero-video'); if (!v) return;
-  var frame = document.getElementById('hv-frame'), play = document.getElementById('hv-play'), dur = document.getElementById('hv-dur');
-  var SRC = { en: 'assets/video/blackline-en.mp4', es: 'assets/video/blackline-es.mp4' }, LEN = { en: '2:54', es: '3:28' };
-  var LOOP = 'assets/video/blackline-loop.mp4', lang = 'en', full = false;
+  var reel = document.getElementById('reel'); if (!reel) return;
+  var track = document.getElementById('reel-track');
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+  var titleEl = document.getElementById('reel-title'), kindEl = document.getElementById('reel-kind');
+  var countEl = document.getElementById('reel-count'), langBox = document.getElementById('reel-lang');
+  var dots = Array.prototype.slice.call(document.querySelectorAll('#reel-dots span'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){
-      if (full) return;
-      if (es[0].isIntersecting){ if (!v.getAttribute('src')) v.src = LOOP; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
-      else if (!v.paused) v.pause();
-    }, { threshold: .4 }).observe(v);
+  var active = -1, onScreen = false, lang = 'en', listeners = [];
+
+  function S(i){ return slides[i]; }
+  function vid(i){ return S(i).querySelector('video'); }
+  function isFull(i){ return S(i).classList.contains('full'); }
+  function len(i){ var sl = S(i); return lang === 'es' && sl.dataset.srcEs ? sl.dataset.durEs : sl.dataset.dur; }
+  function play(v){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+
+  function runLoop(i){
+    if (reduce || isFull(i)) return;
+    var v = vid(i);
+    if (!onScreen || i !== active) { if (!v.paused) v.pause(); return; }
+    if (!v.getAttribute('src')) v.src = S(i).dataset.loop;
+    play(v);
   }
-  function startFull(){
-    full = true; frame.classList.add('playing');
-    v.loop = false; v.muted = false; v.controls = true; v.src = SRC[lang];
-    var p = v.play(); if (p && p.catch) p.catch(function(){});
+  function startFull(i){
+    var sl = S(i), v = vid(i);
+    sl.classList.add('full'); sl.querySelector('.frame').classList.add('playing');
+    v.loop = false; v.muted = false; v.controls = true;
+    v.src = (lang === 'es' && sl.dataset.srcEs) ? sl.dataset.srcEs : sl.dataset.src;
+    play(v);
   }
-  play.addEventListener('click', startFull);
-  document.querySelectorAll('.hero-video .lang-btn').forEach(function(b){
+
+  function setActive(i){
+    if (i === active) return;
+    var prev = active; active = i;
+    var sl = S(i);
+    titleEl.textContent = sl.dataset.title;
+    kindEl.textContent = sl.dataset.kind + ' · ' + len(i);
+    countEl.textContent = (i + 1) + ' / ' + slides.length;
+    langBox.hidden = !sl.dataset.srcEs;
+    dots.forEach(function(d, k){ d.classList.toggle('on', k === i); });
+    slides.forEach(function(x, k){ x.setAttribute('aria-hidden', String(k !== i)); if (k !== i) { var v = vid(k); if (!v.paused) v.pause(); } });
+    runLoop(i);
+    if (prev !== -1) listeners.forEach(function(fn){ fn(i); });
+  }
+
+  function go(i, smooth){
+    i = (i + slides.length) % slides.length;
+    var sl = S(i);
+    track.scrollTo({ left: sl.offsetLeft - (track.clientWidth - sl.clientWidth) / 2, behavior: (smooth === false || reduce) ? 'auto' : 'smooth' });
+    setActive(i);
+  }
+
+  var raf = 0;
+  track.addEventListener('scroll', function(){
+    if (raf) return;
+    raf = requestAnimationFrame(function(){
+      raf = 0;
+      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = Infinity;
+      slides.forEach(function(sl, k){ var d = Math.abs(sl.offsetLeft + sl.clientWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+      setActive(best);
+    });
+  }, { passive: true });
+
+  slides.forEach(function(sl, k){
+    sl.querySelector('.play').addEventListener('click', function(){ if (k !== active) go(k); startFull(k); });
+  });
+  document.getElementById('reel-prev').addEventListener('click', function(){ go(active - 1); });
+  document.getElementById('reel-next').addEventListener('click', function(){ go(active + 1); });
+  reel.addEventListener('keydown', function(e){
+    if (e.target.closest('video')) return;
+    if (e.key === 'ArrowLeft') { go(active - 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { go(active + 1); e.preventDefault(); }
+  });
+
+  langBox.querySelectorAll('.lang-btn').forEach(function(b){
     b.addEventListener('click', function(){
       var next = b.getAttribute('data-lang'); if (next === lang) return;
-      lang = next; dur.textContent = LEN[lang];
-      document.querySelectorAll('.hero-video .lang-btn').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
-      if (full) startFull();
+      lang = next;
+      langBox.querySelectorAll('.lang-btn').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      slides.forEach(function(sl, k){ if (sl.dataset.srcEs) sl.querySelector('.play .d').textContent = len(k); });
+      kindEl.textContent = S(active).dataset.kind + ' · ' + len(active);
+      if (isFull(active)) startFull(active);
     });
   });
+
+  // "Watch" links in Selected work jump back up to the reel and pick that video.
+  document.querySelectorAll('[data-reel]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      reel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      go(+a.getAttribute('data-reel'));
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ onScreen = es[0].isIntersecting; if (active > -1) runLoop(active); }, { threshold: .4 }).observe(track);
+  }
+  window.addEventListener('resize', function(){ if (active > -1) go(active, false); });
+
+  setActive(0);
+  window.spReel = {
+    count: slides.length,
+    get active(){ return active; },
+    go: go,
+    onChange: function(fn){ listeners.push(fn); },
+    posters: slides.map(function(sl){ return sl.querySelector('video').getAttribute('poster'); }),
+    titles: slides.map(function(sl){ return sl.dataset.kind; })
+  };
+  document.dispatchEvent(new Event('spreel'));
 })();
 
 // Phones: a "Book a call" button stays in reach once the hero buttons scroll away, and hides at the form.
@@ -887,27 +996,6 @@ html.player-lock,html.player-lock body{overflow:hidden}
   function sync(){ bar.classList.toggle('show', heroOut && !formIn); }
   new IntersectionObserver(function(es){ heroOut = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; sync(); }).observe(document.getElementById('hero-ctas'));
   new IntersectionObserver(function(es){ formIn = es[0].isIntersecting; sync(); }, { threshold: .15 }).observe(document.getElementById('contact'));
-})();
-</script>
-<script>
-// Recruiting sample: silent loop while on screen; "Watch with sound" restarts it with sound and controls.
-(function(){
-  var v = document.getElementById('demo-video'); if (!v) return;
-  var frame = document.getElementById('demo-frame'), play = document.getElementById('demo-play'), full = false;
-  var SRC = 'assets/video/interview-demo.mp4';
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){
-      if (full) return;
-      if (es[0].isIntersecting){ if (!v.getAttribute('src')) v.src = SRC; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
-      else if (!v.paused) v.pause();
-    }, { threshold: .4 }).observe(v);
-  }
-  play.addEventListener('click', function(){
-    full = true; frame.classList.add('playing');
-    if (!v.getAttribute('src')) v.src = SRC;
-    v.loop = false; v.muted = false; v.controls = true; v.currentTime = 0;
-    var p = v.play(); if (p && p.catch) p.catch(function(){});
-  });
 })();
 </script>
 <dialog class="player" id="player" aria-label="Video player">
@@ -1005,12 +1093,12 @@ html.player-lock,html.player-lock body{overflow:hidden}
 })();
 </script>
 <script type="module">
-// Desktop-only: a curved 3D film strip of sample stills that wraps behind the hero video.
-// Drag it to spin it (with momentum); the frame under the cursor is lit like a projector spotlight.
+// Desktop-only: a curved 3D film strip, one frame per sample video, wrapping behind the reel.
+// Click a frame to load that video; drag to spin (with momentum); the cursor lights the frames like a projector.
 // Phones and reduced-motion visitors keep the plain still images.
 (async function(){
   var strip = document.querySelector('.strip');
-  var frameEl = document.getElementById('hv-frame');
+  var frameEl = document.getElementById('reel-track');
   var hint = document.getElementById('reel-hint');
   if (!strip || !frameEl) return;
   if (!window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches) return;
@@ -1020,29 +1108,47 @@ html.player-lock,html.player-lock body{overflow:hidden}
   var THREE;
   try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'); } catch (e) { return; }
 
-  var STILLS = ['ppe', 'stop', 'water', 'lock', 'ladder', 'watch', 'week', 'call911'].map(function(n){ return 'assets/stills/blackline-' + n + '.jpg'; });
+  if (!window.spReel) await new Promise(function(res){ document.addEventListener('spreel', res, { once: true }); });
+  var REEL = window.spReel;
+  var STILLS = REEL.posters;
   var imgs = await Promise.all(STILLS.map(function(src){
     return new Promise(function(res){ var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; });
   }));
   imgs = imgs.filter(Boolean);
-  if (imgs.length < 4) return;
+  if (imgs.length !== STILLS.length) return;
+  try { await document.fonts.ready; } catch (e) {}
 
-  // One strip of film drawn on a canvas: frames, gaps and see-through sprocket holes.
-  var FW = 480, FH = 270, GAP = 28, BAND = 46;
-  var W = imgs.length * (FW + GAP), H = FH + BAND * 2;
+  // One strip of film drawn on a canvas: a labelled frame per video, gaps and see-through sprocket holes.
+  // The video playing in the reel gets an accent outline.
+  var FW = 480, FH = 270, GAP = 28, BAND = 46, NF = imgs.length;
+  var W = NF * (FW + GAP), H = FH + BAND * 2;
+  var ACCENT = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#2D5B7A';
   var c = document.createElement('canvas'); c.width = W; c.height = H;
   var g = c.getContext('2d');
-  g.fillStyle = '#0A0A0A'; g.fillRect(0, 0, W, H);
-  imgs.forEach(function(img, i){
-    var x = i * (FW + GAP) + GAP / 2;
-    var s = Math.max(FW / img.width, FH / img.height), w = img.width * s, h = img.height * s;
-    g.save(); g.beginPath(); g.rect(x, BAND, FW, FH); g.clip();
-    g.drawImage(img, x + (FW - w) / 2, BAND + (FH - h) / 2, w, h); g.restore();
-  });
-  for (var x = 12; x < W; x += 42) {
-    g.clearRect(x, (BAND - 24) / 2, 20, 24);
-    g.clearRect(x, H - BAND + (BAND - 24) / 2, 20, 24);
+  function drawStrip(act){
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#0A0A0A'; g.fillRect(0, 0, W, H);
+    imgs.forEach(function(img, i){
+      var x = i * (FW + GAP) + GAP / 2;
+      var s = Math.max(FW / img.width, FH / img.height), w = img.width * s, h = img.height * s;
+      g.save(); g.beginPath(); g.rect(x, BAND, FW, FH); g.clip();
+      g.drawImage(img, x + (FW - w) / 2, BAND + (FH - h) / 2, w, h); g.restore();
+      var label = String(i + 1).padStart(2, '0') + '  ' + REEL.titles[i];
+      g.font = '600 20px Geist, system-ui, sans-serif';
+      var tw = g.measureText(label).width;
+      g.fillStyle = i === act ? ACCENT : '#0A0A0A';
+      g.fillRect(x + 14, BAND + FH - 46, tw + 24, 32);
+      g.fillStyle = '#FFFFFF'; g.textBaseline = 'middle';
+      g.fillText(label, x + 26, BAND + FH - 30);
+      if (i === act) { g.strokeStyle = ACCENT; g.lineWidth = 10; g.strokeRect(x + 5, BAND + 5, FW - 10, FH - 10); }
+    });
+    for (var x = 12; x < W; x += 42) {
+      g.clearRect(x, (BAND - 24) / 2, 20, 24);
+      g.clearRect(x, H - BAND + (BAND - 24) / 2, 20, 24);
+    }
   }
+  drawStrip(REEL.active);
 
   var tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -1050,7 +1156,7 @@ html.player-lock,html.player-lock body{overflow:hidden}
   tex.anisotropy = 8;
 
   // A curved ribbon: the inside of a cylinder, so the ends wrap toward the viewer.
-  var R = 10, ARC = 2.5, COPIES = 1.6;
+  var R = 10, ARC = 2.5, COPIES = 12.8 / NF;  // keeps each frame the same size however many videos there are
   var ribbonH = (R * ARC / COPIES) * (H / W);
   tex.repeat.set(-COPIES, 1);  // negative so it reads left to right from inside the curve
   var geo = new THREE.CylinderGeometry(R, R, ribbonH, 160, 1, true, Math.PI - ARC / 2, ARC);
@@ -1102,7 +1208,21 @@ html.player-lock,html.player-lock body{overflow:hidden}
   window.addEventListener('resize', layout);
 
   // Interaction
-  var offset = 0, vel = 0, AUTO = 0.00025, dragging = false, lastX = 0, moved = false;
+  var offset = 0, vel = 0, AUTO = 0.00025, dragging = false, lastX = 0, moved = false, downX = 0, downY = 0;
+  var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  REEL.onChange(function(i){ drawStrip(i); tex.needsUpdate = true; });
+  // Which video's frame is under the pointer (null if it's not on the film).
+  function pick(e){
+    var r = cv.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    var hit = ray.intersectObject(ribbon)[0]; if (!hit || !hit.uv) return null;
+    var u = hit.uv.x * tex.repeat.x + tex.offset.x; u -= Math.floor(u);
+    var px = u * W, i = Math.floor(px / (FW + GAP)), inX = px - i * (FW + GAP) - GAP / 2;
+    var vy = (1 - hit.uv.y) * H;
+    if (inX < 0 || inX > FW || vy < BAND || vy > BAND + FH) return null;
+    return i % NF;
+  }
   var light = 0, lightTo = 0;
   function overVideo(e){ return !!e.target.closest('.hero-video'); }
   function setMouse(e){
@@ -1121,11 +1241,23 @@ html.player-lock,html.player-lock body{overflow:hidden}
   }, { passive: true });
   strip.addEventListener('pointerdown', function(e){
     if (overVideo(e) || e.button !== 0) return;
-    dragging = true; lastX = e.clientX; vel = 0;
+    dragging = true; lastX = e.clientX; downX = e.clientX; downY = e.clientY; vel = 0;
     strip.classList.add('grabbing');
     e.preventDefault();
   });
-  window.addEventListener('pointerup', function(){ if (dragging) { dragging = false; strip.classList.remove('grabbing'); } });
+  window.addEventListener('pointerup', function(e){
+    if (!dragging) return;
+    dragging = false; strip.classList.remove('grabbing');
+    if (Math.abs(e.clientX - downX) < 6 && Math.abs(e.clientY - downY) < 6) {
+      var i = pick(e);
+      if (i !== null) { vel = 0; REEL.go(i); if (hint) hint.classList.add('done'); }
+    }
+  });
+  // Pointer cursor over a frame, grab hand over the gaps.
+  window.addEventListener('pointermove', function(e){
+    if (dragging || overVideo(e)) return;
+    strip.style.cursor = pick(e) !== null ? 'pointer' : '';
+  }, { passive: true });
   strip.addEventListener('pointerleave', function(){ if (!dragging) lightTo = 0; });
 
   var running = false, visible = true;
