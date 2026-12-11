@@ -467,6 +467,24 @@ html.player-lock,html.player-lock body{overflow:hidden}
 .proof-num,.svc-price,.pkg-price{font-family:var(--serif);font-weight:700;font-variation-settings:"opsz" 11;letter-spacing:-.01em}
 .btn{min-height:48px;box-shadow:none!important}
 .still .tag{font-family:var(--body);text-transform:none;letter-spacing:.02em;font-size:12px;font-weight:600}
+
+/* ===== Toy Box ===== */
+.toybox-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:36px}
+.toy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:36px 20px}
+.toy{display:flex;flex-direction:column;gap:14px;min-width:0}
+.toy-open{position:relative;display:block;aspect-ratio:4/3;background:#16130F;border:1px solid var(--line-2);overflow:hidden;text-decoration:none}
+.toy-prev{display:block;width:100%;height:100%}
+.toy-go{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;background:var(--bone);color:var(--stage);font:600 14px/1 var(--body);transform:translateY(6px);opacity:0;transition:opacity .2s,transform .2s}
+.toy-open:hover .toy-go,.toy-open:focus-visible .toy-go{opacity:1;transform:none}
+@media (hover:none){.toy-go{opacity:1;transform:none}}
+.toy-meta{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line-2);padding-top:12px}
+.toy-row{display:flex;align-items:baseline;gap:12px}
+.toy-n{font-size:13px;color:var(--ash-3)}
+.toy h3{margin:0;font-size:19px;font-weight:600;color:var(--bone)}
+.toy p{margin:0;font-size:15px;line-height:1.5;color:var(--ash)}
+.toy-tags{display:flex;flex-wrap:wrap;gap:6px}
+.toy-tag{font:600 12px/1 var(--body);letter-spacing:.02em;padding:5px 7px;background:var(--bone);color:var(--stage)}
+.toy-tag-soft{background:transparent;color:var(--ash);border:1px solid var(--line-2)}
 </style>
 </head>
 <body>
@@ -481,6 +499,7 @@ html.player-lock,html.player-lock body{overflow:hidden}
       <a href="#cave-base">Cave Base</a>
       <a href="#process">The torch wall</a>
       <a href="#labs-h">Experiments</a>
+      <a href="#toybox">Toy Box</a>
       <a href="#cavemen">The cavemen</a>
       <a class="btn btn-ghost nav-lab" href="/" style="min-height:44px;padding:0 20px">Services</a>
       <a class="btn btn-solid" href="/#contact" style="min-height:44px;padding:0 20px">Book a call</a>
@@ -717,6 +736,85 @@ html.player-lock,html.player-lock body{overflow:hidden}
     </div>
   </section>
 
+
+  <!-- TOY BOX: small interactive things we built while experimenting with AI (mockup: previews are stand-ins) -->
+  <section class="wrap section toybox" id="toybox" aria-labelledby="toybox-h">
+    <div class="toybox-head">
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div class="mono eyebrow">The Toy Box</div>
+        <h2 class="disp" id="toybox-h" style="font-size:clamp(44px,12vw,88px);font-weight:900">Things we built for fun.</h2>
+      </div>
+      <p style="margin:0;font-size:17px;line-height:1.6;color:var(--ash);max-width:26em">Little tools, toys and games we made while experimenting with AI. Not products, just play. Click anything to try it.</p>
+    </div>
+    <div class="toy-grid">
+      <article class="toy">
+        <a class="toy-open" href="#toy-aquarium" aria-label="Open Desktop Aquarium">
+          <canvas class="toy-prev" data-toy="aquarium" aria-hidden="true"></canvas>
+          <span class="toy-go">Open <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
+        </a>
+        <div class="toy-meta">
+          <div class="toy-row"><span class="toy-n">01</span><h3>Desktop Aquarium</h3></div>
+          <p>A tiny fish tank that lives on your screen. Feed them. Tap the glass.</p>
+          <div class="toy-tags"><span class="toy-tag">Toy</span></div>
+        </div>
+      </article>
+      <article class="toy">
+        <a class="toy-open" href="#toy-patterns" aria-label="Open Pattern Morph">
+          <canvas class="toy-prev" data-toy="patterns" aria-hidden="true"></canvas>
+          <span class="toy-go">Open <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
+        </a>
+        <div class="toy-meta">
+          <div class="toy-row"><span class="toy-n">02</span><h3>Pattern Morph</h3></div>
+          <p>Lines that ripple away from your cursor. Click to morph into the next pattern.</p>
+          <div class="toy-tags"><span class="toy-tag">Interactive</span></div>
+        </div>
+      </article>
+      <article class="toy">
+        <a class="toy-open" href="#toy-bitcoin" aria-label="Open Bitcoin Beach Tracker">
+          <canvas class="toy-prev" data-toy="bitcoin" aria-hidden="true"></canvas>
+          <span class="toy-go">Open <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
+        </a>
+        <div class="toy-meta">
+          <div class="toy-row"><span class="toy-n">03</span><h3>Bitcoin Beach Tracker</h3></div>
+          <p>Live bitcoin price, told as a day at the beach. Watch the tide.</p>
+          <div class="toy-tags"><span class="toy-tag">Tool</span><span class="toy-tag toy-tag-soft">Live data</span></div>
+        </div>
+      </article>
+      <article class="toy">
+        <a class="toy-open" href="#toy-moto" aria-label="Open Motocross Cross-Section">
+          <canvas class="toy-prev" data-toy="moto" aria-hidden="true"></canvas>
+          <span class="toy-go">Open <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
+        </a>
+        <div class="toy-meta">
+          <div class="toy-row"><span class="toy-n">04</span><h3>Motocross Cross-Section</h3></div>
+          <p>Slice through a dirt bike and see how all the parts fit together.</p>
+          <div class="toy-tags"><span class="toy-tag">3D</span><span class="toy-tag toy-tag-soft">Desktop best</span></div>
+        </div>
+      </article>
+      <article class="toy">
+        <a class="toy-open" href="#toy-disc" aria-label="Open Disc Golf: Mutant Mode">
+          <canvas class="toy-prev" data-toy="disc" aria-hidden="true"></canvas>
+          <span class="toy-go">Open <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
+        </a>
+        <div class="toy-meta">
+          <div class="toy-row"><span class="toy-n">05</span><h3>Disc Golf: Mutant Mode</h3></div>
+          <p>Disc golf with mutations. Every throw gets weirder.</p>
+          <div class="toy-tags"><span class="toy-tag">Game</span></div>
+        </div>
+      </article>
+      <article class="toy">
+        <a class="toy-open" href="#toy-pearl" aria-label="Open Mother of Pearl">
+          <canvas class="toy-prev" data-toy="pearl" aria-hidden="true"></canvas>
+          <span class="toy-go">Open <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
+        </a>
+        <div class="toy-meta">
+          <div class="toy-row"><span class="toy-n">06</span><h3>Mother of Pearl</h3></div>
+          <p>An iridescent surface that shifts color as you move across it.</p>
+          <div class="toy-tags"><span class="toy-tag">Interactive</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <!-- BACK TO BUSINESS -->
   <section class="wrap section" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px">
@@ -1710,6 +1808,137 @@ html.player-lock,html.player-lock body{overflow:hidden}
     var d = e.data; try { if (typeof d === 'string') d = JSON.parse(d); } catch (_) { return; }
     var f = frame.querySelector('iframe');
     if (f && d && d.type === 'MEASURE' && d.details && d.details.height) f.style.height = Math.ceil(d.details.height) + 'px';
+  });
+})();
+</script>
+<script>
+// Toy Box previews (mockup stand-ins until real clips are recorded). Each animates only while on screen.
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EMBER = '#FF5A1F', BONE = '#FAF6EF', ASH = '#8C8272';
+
+  var draw = {
+    aquarium: function(g, w, h, t){
+      var gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0E3B4A'); gr.addColorStop(1, '#06161C');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#C9A86A'; g.beginPath(); g.moveTo(0, h);
+      for (var x = 0; x <= w; x += 20) g.lineTo(x, h * .88 + Math.sin(x * .03) * 6);
+      g.lineTo(w, h); g.fill();
+      g.strokeStyle = '#2E7D4F'; g.lineWidth = 4;
+      for (var k = 0; k < 4; k++) { var bx = w * (.12 + k * .26); g.beginPath(); g.moveTo(bx, h * .9);
+        for (var y = 0; y < 8; y++) g.lineTo(bx + Math.sin(t * 1.5 + y + k) * 6, h * .9 - y * h * .06); g.stroke(); }
+      var fish = [['#FF8A3D', .3, .35, 1], ['#FFD34D', .6, .55, -1], ['#7FD3FF', .45, .72, 1], ['#FF5C7A', .8, .28, -1]];
+      fish.forEach(function(f, i){
+        var sp = .06 + i * .015, x = ((f[1] + t * sp * f[3]) % 1 + 1) % 1 * (w + 60) - 30, y = h * f[2] + Math.sin(t * 2 + i) * 6, d = f[3];
+        g.fillStyle = f[0]; g.beginPath(); g.ellipse(x, y, 16, 9, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.moveTo(x - 14 * d, y); g.lineTo(x - 26 * d, y - 8); g.lineTo(x - 26 * d, y + 8); g.fill();
+        g.fillStyle = '#000'; g.beginPath(); g.arc(x + 8 * d, y - 2, 2, 0, 7); g.fill();
+      });
+      g.fillStyle = 'rgba(255,255,255,.35)';
+      for (var b = 0; b < 8; b++) { var by = h - ((t * 30 + b * 47) % h); g.beginPath(); g.arc(w * .8 + Math.sin(t + b) * 6, by, 2 + b % 3, 0, 7); g.fill(); }
+    },
+    patterns: function(g, w, h, t){
+      g.fillStyle = '#16130F'; g.fillRect(0, 0, w, h);
+      var mx = w * (.5 + .35 * Math.sin(t * .7)), my = h * (.5 + .3 * Math.sin(t * 1.1)), gap = 16, phase = (Math.sin(t * .4) + 1) / 2;
+      g.strokeStyle = EMBER; g.lineWidth = 2; g.beginPath();
+      for (var x0 = -h; x0 < w + gap; x0 += gap) {
+        for (var i = 0; i <= 30; i++) {
+          var u = i / 30, bx = x0 + u * h * (1 - phase) + phase * (Math.sin(u * 9 + x0) * 6), by = h - u * h;
+          var ex = bx - mx, ey = by - my, d = Math.sqrt(ex * ex + ey * ey) + .01, f = Math.max(0, 1 - d / 90); f *= f;
+          var px = bx + ex / d * 26 * f, py = by + ey / d * 26 * f;
+          i ? g.lineTo(px, py) : g.moveTo(px, py);
+        }
+      }
+      g.stroke();
+      g.fillStyle = BONE; g.beginPath(); g.arc(mx, my, 4, 0, 7); g.fill();
+    },
+    bitcoin: function(g, w, h, t){
+      var sky = g.createLinearGradient(0, 0, 0, h * .6); sky.addColorStop(0, '#FFB46B'); sky.addColorStop(1, '#FFE2B8');
+      g.fillStyle = sky; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#FFF4D6'; g.beginPath(); g.arc(w * .78, h * .22, 26, 0, 7); g.fill();
+      var tide = h * .58 + Math.sin(t * .9) * 10;
+      g.fillStyle = '#1E6E8C'; g.beginPath(); g.moveTo(0, h);
+      for (var x = 0; x <= w; x += 8) g.lineTo(x, tide + Math.sin(x * .04 + t * 2) * 4);
+      g.lineTo(w, h); g.fill();
+      g.fillStyle = '#E8C98E'; g.beginPath(); g.moveTo(0, h); g.lineTo(0, h * .82);
+      for (var x2 = 0; x2 <= w; x2 += 10) g.lineTo(x2, h * .82 + Math.sin(x2 * .01 + 1) * 8 + (tide - h * .58) * .6);
+      g.lineTo(w, h); g.fill();
+      g.strokeStyle = '#0D0B09'; g.lineWidth = 2; g.beginPath();
+      for (var i = 0; i <= 40; i++) { var px = w * .08 + i / 40 * w * .55, py = h * .38 - Math.sin(i * .5 + t) * 10 - i * .9; i ? g.lineTo(px, py) : g.moveTo(px, py); }
+      g.stroke();
+      g.fillStyle = '#0D0B09'; g.font = '600 18px Geist, system-ui, sans-serif';
+      g.fillText('₿ BTC · live', w * .08, h * .14);
+    },
+    moto: function(g, w, h, t){
+      g.fillStyle = '#16130F'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(250,246,239,.08)'; g.lineWidth = 1;
+      for (var x = 0; x < w; x += 24) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+      for (var y = 0; y < h; y += 24) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+      var cx = w / 2, cy = h * .56, sc = Math.min(w, h) / 300, ex = Math.max(0, Math.sin(t * .8)) * 18 * sc;
+      g.save(); g.translate(cx, cy); g.scale(sc, sc);
+      g.lineWidth = 6; g.strokeStyle = BONE;
+      [[-80 - ex / sc, 30], [80 + ex / sc, 30]].forEach(function(p){ g.beginPath(); g.arc(p[0], p[1], 36, 0, 7); g.stroke();
+        g.save(); g.translate(p[0], p[1]); g.rotate(t * 3); g.lineWidth = 2; for (var k = 0; k < 6; k++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(32, 0); g.stroke(); } g.restore(); });
+      g.lineWidth = 5; g.beginPath(); g.moveTo(-80, 30); g.lineTo(-20, -10 - ex / sc); g.lineTo(40, -10 - ex / sc); g.lineTo(80, 30); g.moveTo(40, -10 - ex / sc); g.lineTo(60, -50 - ex / sc); g.stroke();
+      g.fillStyle = EMBER; g.fillRect(-30, -8 + ex / sc * .5, 46, 34);
+      g.fillStyle = '#0D0B09'; g.fillRect(-22, 0 + ex / sc * .5, 30, 18);
+      g.restore();
+      g.fillStyle = ASH; g.font = '500 12px Geist, system-ui, sans-serif';
+      g.fillText('ENGINE', cx - 18 * sc, cy + 60 * sc); g.fillText('FORKS', cx + 60 * sc, cy - 60 * sc);
+    },
+    disc: function(g, w, h, t){
+      var gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2A2219'); gr.addColorStop(1, '#3E5A2B');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      var bx = w * .8, by = h * .62;
+      g.strokeStyle = '#C9BFAD'; g.lineWidth = 3; g.beginPath(); g.moveTo(bx, by - 50); g.lineTo(bx, by + 30); g.stroke();
+      g.beginPath(); g.ellipse(bx, by - 8, 24, 7, 0, 0, 7); g.stroke();
+      for (var c = 0; c < 6; c++) { g.beginPath(); g.moveTo(bx - 22 + c * 9, by - 48); g.lineTo(bx - 14 + c * 6, by - 10); g.stroke(); }
+      var k = (t * .45) % 1, x = w * .1 + k * (bx - w * .1), y = h * .7 - Math.sin(k * Math.PI) * h * .45 - k * 20, wob = Math.sin(t * 9) * .5;
+      g.strokeStyle = 'rgba(255,90,31,.35)'; g.setLineDash([4, 6]); g.beginPath();
+      for (var i = 0; i <= 30; i++) { var q = i / 30 * k; var px = w * .1 + q * (bx - w * .1), py = h * .7 - Math.sin(q * Math.PI) * h * .45 - q * 20; i ? g.lineTo(px, py) : g.moveTo(px, py); }
+      g.stroke(); g.setLineDash([]);
+      g.save(); g.translate(x, y); g.rotate(wob * .3);
+      var hue = (t * 120) % 360; g.fillStyle = 'hsl(' + hue + ',90%,60%)';
+      g.beginPath(); g.ellipse(0, 0, 18 + Math.sin(t * 5) * 4, 6, 0, 0, 7); g.fill();
+      g.fillStyle = '#7CFF4D'; for (var e = 0; e < 3; e++) { g.beginPath(); g.arc(-8 + e * 8, -6 - Math.abs(Math.sin(t * 6 + e)) * 4, 3, 0, 7); g.fill(); }
+      g.restore();
+    },
+    pearl: function(g, w, h, t){
+      var img = g.createImageData(Math.ceil(w / 4), Math.ceil(h / 4)), d = img.data, W = img.width, H = img.height;
+      var mx = .5 + .3 * Math.sin(t * .6), my = .5 + .3 * Math.cos(t * .5);
+      for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+        var u = x / W, v = y / H, dx = u - mx, dy = v - my, r = Math.sqrt(dx * dx + dy * dy);
+        var a = Math.sin(u * 9 + v * 5 + t) + Math.sin(r * 18 - t * 1.6) + Math.sin(v * 7 - u * 3 + t * .7);
+        var i = (y * W + x) * 4;
+        d[i] = 205 + 40 * Math.sin(a + 0); d[i + 1] = 200 + 45 * Math.sin(a + 2.1); d[i + 2] = 215 + 40 * Math.sin(a + 4.2); d[i + 3] = 255;
+      }
+      var off = draw._off || (draw._off = document.createElement('canvas'));
+      off.width = W; off.height = H; off.getContext('2d').putImageData(img, 0, 0);
+      g.imageSmoothingEnabled = true; g.drawImage(off, 0, 0, w, h);
+    }
+  };
+
+  var items = Array.prototype.slice.call(document.querySelectorAll('.toy-prev')).map(function(cv){
+    return { cv: cv, g: cv.getContext('2d'), fn: draw[cv.dataset.toy], on: false, t0: Math.random() * 10 };
+  });
+  function size(it){
+    var r = it.cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    it.w = r.width; it.h = r.height;
+    it.cv.width = Math.round(r.width * dpr); it.cv.height = Math.round(r.height * dpr);
+    it.g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  items.forEach(function(it){ size(it); it.fn(it.g, it.w, it.h, it.t0); });
+  window.addEventListener('resize', function(){ items.forEach(function(it){ size(it); it.fn(it.g, it.w, it.h, it.t0); }); });
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ var it = items.find(function(x){ return x.cv === e.target; }); it.on = e.isIntersecting; }); }, { rootMargin: '80px' });
+  items.forEach(function(it){ io.observe(it.cv); });
+  (function loop(now){
+    items.forEach(function(it){ if (it.on) it.fn(it.g, it.w, it.h, it.t0 + now / 1000); });
+    requestAnimationFrame(loop);
+  })(0);
+  // Mockup: the real toys aren't plugged in yet.
+  document.querySelectorAll('.toy-open').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); });
   });
 })();
 </script>
