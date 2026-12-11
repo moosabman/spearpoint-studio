@@ -813,6 +813,17 @@ html.player-lock,html.player-lock body{overflow:hidden}
           <div class="toy-tags"><span class="toy-tag">Interactive</span></div>
         </div>
       </article>
+      <article class="toy">
+        <a class="toy-open" href="#toy-distill" aria-label="Open Style Distillation Machine">
+          <canvas class="toy-prev" data-toy="distill" aria-hidden="true"></canvas>
+          <span class="toy-go">Open <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span>
+        </a>
+        <div class="toy-meta">
+          <div class="toy-row"><span class="toy-n">07</span><h3>Style Distillation Machine</h3></div>
+          <p>Feed it a look you love and it boils it down to the essentials.</p>
+          <div class="toy-tags"><span class="toy-tag">Tool</span></div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1902,6 +1913,17 @@ html.player-lock,html.player-lock body{overflow:hidden}
       g.beginPath(); g.ellipse(0, 0, 18 + Math.sin(t * 5) * 4, 6, 0, 0, 7); g.fill();
       g.fillStyle = '#7CFF4D'; for (var e = 0; e < 3; e++) { g.beginPath(); g.arc(-8 + e * 8, -6 - Math.abs(Math.sin(t * 6 + e)) * 4, 3, 0, 7); g.fill(); }
       g.restore();
+    },
+    distill: function(g, w, h, t){
+      g.fillStyle = '#16130F'; g.fillRect(0, 0, w, h);
+      var cx = w / 2, top = h * .12, cols = ['#FF5A1F', '#2D5B7A', '#FAF6EF', '#F7CF4A', '#7FD3FF'];
+      g.strokeStyle = '#C9BFAD'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(cx - w * .28, top); g.lineTo(cx + w * .28, top); g.lineTo(cx + 18, h * .5); g.lineTo(cx + 18, h * .62); g.lineTo(cx - 18, h * .62); g.lineTo(cx - 18, h * .5); g.closePath(); g.stroke();
+      for (var i = 0; i < 18; i++) { var k = ((t * .35 + i / 18) % 1), x = cx + Math.sin(i * 2.3 + t) * w * .22 * (1 - k), y = top + 8 + k * (h * .5 - top);
+        g.fillStyle = cols[i % 5]; g.fillRect(x - 5, y - 5, 10, 10); }
+      var dk = (t * .8) % 1; g.fillStyle = '#FF5A1F'; g.beginPath(); g.arc(cx, h * .64 + dk * h * .14, 5, 0, 7); g.fill();
+      var sw = w * .11, sx = cx - sw * 2.5;
+      for (var j = 0; j < 5; j++) { g.fillStyle = cols[j]; g.fillRect(sx + j * sw, h * .82, sw - 6, h * .1); }
     },
     pearl: function(g, w, h, t){
       var img = g.createImageData(Math.ceil(w / 4), Math.ceil(h / 4)), d = img.data, W = img.width, H = img.height;
